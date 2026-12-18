@@ -8,6 +8,7 @@ Media in `public/media/` was sourced from Ritter Entertainment’s existing publ
 | `endless-math-challenge.webp` | [Endless Math Challenge storefront cover](https://notritter.itch.io/endless-math-challenge) |
 | `math-gameplay.webp`, `math-stages.webp` | [Endless Math Challenge gallery](https://www.ritterentertainment.com/emc) |
 | `jumpy-cat*.webp` | [Jumpy Cat cover and screenshots](https://notritter.itch.io/jumpy-cat) |
+| `hardcore-porkour*.webp` | [Hardcore Porkour cover and screenshots](https://notritter.itch.io/hardcore-porkour) |
 | `event-spawner*.webp` | [Ultimate Event Spawner banner and demo](https://notritter.itch.io/ritter-ultimate-event-spawner-rpg-maker-mv) |
 | `boundary-system.webp`, `boundary-visualizer.webp` | [Boundary storefront](https://notritter.itch.io/ritter-boundary-system-rpg-maker-mz) and [Boundary visualizer guide](https://notritter.github.io/SpawnerDocs/Guides/Boundary/introduction.html) |
 | `spawn-map-designer*.webp` | [Spawn Map Designer storefront](https://notritter.itch.io/spawn-map-designer) |
