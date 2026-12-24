@@ -1,13 +1,13 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import ProjectMedia from '../components/ProjectMedia.astro';
-import { getCatalog, projectUrl } from '../lib/catalog';
-import { sitePath, studio } from '../lib/site';
+import { getCatalog } from '../lib/catalog';
+import { mediaPath, sitePath, studio } from '../lib/site';
 
 const { games, tools } = await getCatalog();
-const lead = games.find((game) => game.data.featured);
-const gamePreviews = games.filter((game) => game !== lead).sort((a, b) => Number(b.data.featured) - Number(a.data.featured)).slice(0, 3);
+const gamePreviews = [...games]
+  .sort((a, b) => Number(b.data.featured) - Number(a.data.featured))
+  .slice(0, 3);
 const toolPreviews = tools.filter((tool) => tool.data.featured).slice(0, 3);
 ---
 <SiteLayout>
@@ -15,31 +15,27 @@ const toolPreviews = tools.filter((tool) => tool.data.featured).slice(0, 3);
     <div class="wrap masthead-grid">
       <div class="masthead-copy">
         <p class="eyebrow">Independent game studio</p>
-        <h1 id="home-heading">Original games. <em>Tools to build them.</em></h1>
-        <p class="masthead-summary">Ritter Entertainment creates games and develops systems for RPG Maker MV and MZ.</p>
+        <h1 id="home-heading">Games with a <em>mind of their own.</em></h1>
+        <p class="masthead-summary">Ritter Entertainment makes original games and tools for the people who build them.</p>
         <div class="actions">
           <a class="button button-primary" href={sitePath('games/')}>Explore games</a>
           <a class="button button-secondary" href={sitePath('tools/')}>Developer tools</a>
         </div>
       </div>
-      {lead && (
-        <article class="spotlight" data-accent={lead.data.accent}>
-          <ProjectMedia project={lead} eager />
-          <div class="spotlight-caption">
-            <div>
-              <div class="card-meta"><span>Featured game</span><span>{lead.data.status}</span></div>
-              <h2><a href={projectUrl(lead)}>{lead.data.title}</a></h2>
-              <p>{lead.data.summary}</p>
-            </div>
-          </div>
-        </article>
-      )}
+      <div class="masthead-art">
+        <img
+          src={mediaPath('ritter-brand-knight.webp')}
+          srcset={`${mediaPath('ritter-brand-knight-small.webp')} 560w, ${mediaPath('ritter-brand-knight.webp')} 1120w`}
+          sizes="(max-width: 752px) min(90vw, 520px), min(47vw, 645px)"
+          width="1120" height="747" alt="" fetchpriority="high"
+        />
+      </div>
     </div>
   </section>
 
   <section class="wrap section home-games" aria-labelledby="games-heading">
     <div class="section-head">
-      <div><h2 id="games-heading">Games</h2><p>Playable releases and projects in development.</p></div>
+      <div><h2 id="games-heading">Games</h2><p>See what’s out and what we’re building next.</p></div>
       <a class="button button-secondary" href={sitePath('games/')}>Browse all games</a>
     </div>
     <div class="project-grid">

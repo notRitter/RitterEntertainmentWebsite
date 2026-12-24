@@ -10,6 +10,13 @@ const { title, summary, projects, tools = false } = Astro.props as {
   projects: Project[];
   tools?: boolean;
 };
+const gameSections = [
+  { status: 'Released', title: 'Released games' },
+  { status: 'In development', title: 'In development' },
+].map((section) => ({
+  ...section,
+  projects: projects.filter((project) => project.data.status === section.status),
+})).filter((section) => section.projects.length);
 ---
 <SiteLayout title={title} description={summary}>
   <header class="page-intro">
@@ -19,9 +26,22 @@ const { title, summary, projects, tools = false } = Astro.props as {
       {tools && <a class="button button-secondary" href={studio.docs}>Read the Spawner documentation</a>}
     </div>
   </header>
-  <section class="wrap section catalog-section" aria-label={`${title} catalog`}>
-    <div class:list={['project-grid', { 'tool-grid': tools }]}>
-      {projects.map((project) => <ProjectCard project={project} heading="h2" />)}
+  {tools ? (
+    <section class="wrap section catalog-section" aria-label={`${title} catalog`}>
+      <div class="project-grid tool-grid">
+        {projects.map((project) => <ProjectCard project={project} heading="h2" />)}
+      </div>
+    </section>
+  ) : (
+    <div class="wrap section catalog-section game-catalog">
+      {gameSections.map((section, index) => (
+        <section aria-labelledby={`game-status-${index}`}>
+          <h2 id={`game-status-${index}`}>{section.title}</h2>
+          <div class="project-grid">
+            {section.projects.map((project) => <ProjectCard project={project} />)}
+          </div>
+        </section>
+      ))}
     </div>
-  </section>
+  )}
 </SiteLayout>

@@ -1,10 +1,12 @@
 ---
-import { sitePath, studio } from '../lib/site';
+import { mediaPath, sitePath, studio } from '../lib/site';
 ---
 <footer class="site-footer">
   <div class="wrap footer-main">
     <div>
-      <a class="footer-wordmark" href={sitePath()}>Ritter Entertainment</a>
+      <a class="footer-brand" href={sitePath()} aria-label="Ritter Entertainment home">
+        <img src={mediaPath('ritter-brand-mono.webp')} alt="" width="480" height="320" loading="lazy" decoding="async" />
+      </a>
       <p>Independent game development studio.</p>
     </div>
     <nav aria-label="Footer navigation">

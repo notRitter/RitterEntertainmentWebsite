@@ -1,10 +1,12 @@
 # Media sources and third-party notices
 
-Media in `public/media/` was sourced from Ritter Entertainment’s existing public pages and storefront. Images were optimized for the site. Animated source images used as stills have no automatic playback.
+Media in `public/media/` comes from the Ritter Entertainment Brand Kit and the studio’s public pages and storefront. Images are optimized for the site. Animated source images used as stills have no automatic playback.
 
 | Files | Source |
 | --- | --- |
-| `ritter-logo.webp`, `ritter-icon.png`, `ritter-social.jpg` | [Legacy studio wordmark](https://www.ritterentertainment.com/) |
+| `ritter-brand-helmet.webp`, `ritter-brand-icon-*.png`, `ritter-brand-touch.png` | Ritter Entertainment Brand Kit helmet icons |
+| `ritter-brand-knight*.webp`, `ritter-brand-mono.webp` | Ritter Entertainment Brand Kit standalone mascot and white monochrome lockup |
+| `ritter-brand-social.jpg` | Ritter Entertainment Brand Kit 1920 × 1080 studio splash |
 | `endless-math-challenge.webp` | [Endless Math Challenge storefront cover](https://notritter.itch.io/endless-math-challenge) |
 | `math-gameplay.webp`, `math-stages.webp` | [Endless Math Challenge gallery](https://www.ritterentertainment.com/emc) |
 | `jumpy-cat*.webp` | [Jumpy Cat cover and screenshots](https://notritter.itch.io/jumpy-cat) |
@@ -21,6 +23,6 @@ Media in `public/media/` was sourced from Ritter Entertainment’s existing publ
 
 Endless Math Challenge includes backgrounds by [Digital Moons](https://digitalmoons.itch.io/), credited on the game page. In-game images are presented as gameplay captures. The repository contains no standalone game art packs, plugin downloads, or game source code.
 
-Local typefaces are [Barlow Condensed](../public/third-party/barlow-condensed.txt) and [Space Grotesk](../public/third-party/space-grotesk.txt), each provided under the SIL Open Font License. Astro and other npm packages retain their respective notices in their distributions. These third-party notices apply to those dependencies.
+Local typefaces are [Playfair Display](../public/third-party/playfair-display.txt) and [Inter](../public/third-party/inter.txt), each provided under the SIL Open Font License. Astro and other npm packages retain their respective notices in their distributions. These third-party notices apply to those dependencies.
 
 Copyright © 2026 Ritter Entertainment LLC. All rights reserved.

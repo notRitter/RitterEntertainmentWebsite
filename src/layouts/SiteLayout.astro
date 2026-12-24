@@ -1,7 +1,7 @@
 ---
-import '@fontsource/barlow-condensed/latin-700.css';
-import '@fontsource/barlow-condensed/latin-800.css';
-import '@fontsource-variable/space-grotesk';
+import '@fontsource/playfair-display/latin-700.css';
+import '@fontsource/playfair-display/latin-700-italic.css';
+import '@fontsource-variable/inter';
 import '../styles/site.css';
 import { mediaPath, studio } from '../lib/site';
 import Header from '../components/Header.astro';
@@ -18,7 +18,7 @@ interface Props {
 const {
   title,
   description = studio.description,
-  image = { file: 'ritter-social.jpg', alt: studio.title },
+  image = { file: 'ritter-brand-social.jpg', alt: 'Ritter Entertainment’s full-color knight logo on black' },
   canonicalPath = Astro.url.pathname,
   noIndex = false,
 } = Astro.props;
@@ -33,11 +33,13 @@ const isPreview = origin.hostname.endsWith('.github.io');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b101a" />
+    <meta name="theme-color" content="#09070F" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/png" href={mediaPath('ritter-icon.png')} />
+    <link rel="icon" type="image/png" sizes="32x32" href={mediaPath('ritter-brand-icon-32.png')} />
+    <link rel="icon" type="image/png" sizes="64x64" href={mediaPath('ritter-brand-icon-64.png')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={mediaPath('ritter-brand-touch.png')} />
     {(noIndex || isPreview) && <meta name="robots" content="noindex, follow" />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={studio.title} />
